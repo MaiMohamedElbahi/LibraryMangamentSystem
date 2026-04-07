@@ -1,0 +1,26 @@
+﻿@model List<LibraryMangamentSystem.Models.Member>
+@{
+    ViewData["Title"] = "Members";
+}
+<h1>Members</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Name</td>
+                <td>@book.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.MemberId" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.MemberId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>

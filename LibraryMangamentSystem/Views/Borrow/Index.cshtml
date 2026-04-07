@@ -1,0 +1,38 @@
+﻿@model List<LibraryMangamentSystem.Models.Borrow>
+@{
+    ViewData["Title"] = "Borrows";
+}
+<h1>Borrows</h1>
+<select class="form-select" onchange="location = this.value;">
+    <option value="">Filter by Status</option>
+    <option value="?status=Borrowed">Borrowed</option>
+    <option value="?status=Returned">Returned</option>
+    </select>   
+<table class="table">
+    <thead>
+        <tr>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+            <th>Book Id</th>
+            <th>Member Id</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.BorrowDate</td>
+                <td>@book.ReturnDate</td>
+                <td>@book.Status</td>
+                <td>@book.BookId</td>
+                <td>@book.MemberId</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.BookId" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

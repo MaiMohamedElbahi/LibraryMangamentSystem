@@ -1,0 +1,36 @@
+﻿@model LibraryMangamentSystem.Models.Borrow
+@{
+    ViewData["Title"] = "Edit Borrow";
+}
+<h1>Edit Borrow</h1>
+<form class="form-check-input" method="post" asp-action="Edit">
+    <input type="hidden" asp-for="BookId" />
+    <div class="form-group">
+        <label asp-for="BorrowDate" class="control-label"></label>
+        <input asp-for="BorrowDate" class="form-control" />
+        <span asp-validation-for="BorrowDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ReturnDate" class="control-label"></label>
+        <input asp-for="ReturnDate" class="form-control" />
+        <span asp-validation-for="ReturnDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Status" class="control-label"></label>
+        <input asp-for="Status" class="form-control" />
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="MemberId" class="control-label"></label>
+        <input asp-for="MemberId" class="form-control" />
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="BookId" class="control-label"></label>
+        <input asp-for="BookId" class="form-control" />
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Update" class="btn btn-primary" />
+    </div>
+</form>
